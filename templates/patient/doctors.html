@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment - Hospital Appointment System{% endblock %}
+
+{% block content %}
+<div class="doctors-container">
+    <h1>📅 Book an Appointment</h1>
+
+    <div class="booking-form">
+        <h3>📝 Appointment Details</h3>
+        <form method="POST" action="{{ url_for('book_appointment') }}">
+            <div class="form-group">
+                <label for="department_id">🏥 Select Department</label>
+                <select id="department_id" name="department_id" required>
+                    <option value="">Choose a department</option>
+                    {% for department in departments %}
+                    <option value="{{ department.id }}">{{ department.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="doctor_id">👨‍⚕️ Select Doctor</label>
+                <select id="doctor_id" name="doctor_id" required>
+                    <option value="">Choose a doctor</option>
+                    {% for doctor in doctors %}
+                    <option value="{{ doctor.id }}" data-department="{{ doctor.department_id }}">
+                        Dr. {{ doctor.full_name }} - {{ doctor.department.name if doctor.department else 'No Department' }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="appointment_date">📅 Appointment Date & Time</label>
+                <input type="datetime-local" id="appointment_date" name="appointment_date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">📝 Reason for Visit</label>
+                <textarea id="reason" name="reason" rows="4" placeholder="Describe your symptoms or reason for visit..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">🚀 Book Appointment</button>
+        </form>
+    </div>
+
+    <div class="doctors-list">
+        <h2>👨‍⚕️ Available Doctors</h2>
+        <div class="doctors-grid">
+            {% for doctor in doctors %}
+            <div class="doctor-card" data-department="{{ doctor.department_id }}">
+                <h3>👨‍⚕️ Dr. {{ doctor.full_name }}</h3>
+                <p><strong>🏥 Department:</strong> {{ doctor.department.name if doctor.department else 'Not Assigned' }}</p>
+                <p><strong>📱 Phone:</strong> {{ doctor.phone or 'Not available' }}</p>
+                <p><strong>📧 Email:</strong> {{ doctor.email }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('department_id').addEventListener('change', function() {
+    const selectedDepartment = this.value;
+    const doctorSelect = document.getElementById('doctor_id');
+    const doctorCards = document.querySelectorAll('.doctor-card');
+    
+    // Filter doctor options
+    Array.from(doctorSelect.options).forEach(option => {
+        if (option.value === '') return;
+        const doctorDepartment = option.getAttribute('data-department');
+        if (selectedDepartment === '' || doctorDepartment === selectedDepartment) {
+            option.style.display = 'block';
+        } else {
+            option.style.display = 'none';
+        }
+    });
+    
+    // Filter doctor cards
+    doctorCards.forEach(card => {
+        const cardDepartment = card.getAttribute('data-department');
+        if (selectedDepartment === '' || cardDepartment === selectedDepartment) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+    
+    // Reset doctor selection
+    doctorSelect.value = '';
+});
+</script>
+{% endblock %}

@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Hospital Appointment System{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="container">
+        <h1>🏥 Welcome to Hospital Appointment System</h1>
+        <p>Book appointments with our expert doctors easily and conveniently. Your health journey starts here.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('login') }}" class="btn btn-primary">🔐 Login</a>
+            <a href="{{ url_for('register') }}" class="btn btn-secondary">📝 Register</a>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number" data-target="50">0</div>
+                <div class="stat-label">Expert Doctors</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="10000">0</div>
+                <div class="stat-label">Happy Patients</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="25">0</div>
+                <div class="stat-label">Departments</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="15">0</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="features">
+    <div class="container">
+        <h2>✨ Our Services</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Easy Booking</h3>
+                <p>Book appointments online with just a few clicks. No more waiting in long queues!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍⚕️</div>
+                <h3>Expert Doctors</h3>
+                <p>Access to qualified specialists across various departments. Best healthcare professionals at your service.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🕐</div>
+                <h3>24/7 Access</h3>
+                <p>Manage your appointments anytime, anywhere. Your health records are always accessible.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure & Private</h3>
+                <p>Your medical data is protected with advanced security. Privacy is our top priority.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💊</div>
+                <h3>Prescription Management</h3>
+                <p>Digital prescriptions and medication reminders. Never miss a dose again.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Health Tracking</h3>
+                <p>Monitor your health progress with detailed reports and analytics.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About Us Section -->
+<div class="about-section">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=600" alt="Hospital Building">
+            </div>
+            <div class="about-text">
+                <h2>🏥 About Our Hospital</h2>
+                <p>Welcome to our state-of-the-art medical facility where patient care meets cutting-edge technology. We are committed to providing exceptional healthcare services with compassion and expertise.</p>
+                <p>Our team of dedicated healthcare professionals works around the clock to ensure you receive the best possible care. From routine check-ups to specialized treatments, we're here for you every step of the way.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <span class="check-icon">✓</span>
+                        <span>Modern Equipment</span>
+                    </div>
+                    <div class="about-feature">
+                        <span class="check-icon">✓</span>
+                        <span>Qualified Specialists</span>
+                    </div>
+                    <div class="about-feature">
+                        <span class="check-icon">✓</span>
+                        <span>Emergency Care 24/7</span>
+                    </div>
+                    <div class="about-feature">
+                        <span class="check-icon">✓</span>
+                        <span>Affordable Pricing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials Section -->
+<div class="testimonials-section">
+    <div class="container">
+        <h2>💬 What Our Patients Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-image">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100" alt="Patient">
+                </div>
+                <div class="testimonial-content">
+                    <div class="rating">
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                    </div>
+                    <p>"The online booking system is so convenient! I was able to schedule my appointment in minutes. The doctors are very professional and caring."</p>
+                    <h4>Sarah Johnson</h4>
+                    <span class="testimonial-role">Patient</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-image">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100" alt="Patient">
+                </div>
+                <div class="testimonial-content">
+                    <div class="rating">
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                    </div>
+                    <p>"Excellent healthcare services! The staff is friendly and the facilities are top-notch. Highly recommend this hospital to everyone."</p>
+                    <h4>Michael Chen</h4>
+                    <span class="testimonial-role">Patient</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-image">
+                    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=100" alt="Patient">
+                </div>
+                <div class="testimonial-content">
+                    <div class="rating">
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p>"Great experience from start to finish. The appointment system is user-friendly and the medical care exceeded my expectations."</p>
+                    <h4>Emily Davis</h4>
+                    <span class="testimonial-role">Patient</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Section -->
+<div class="contact-section">
+    <div class="container">
+        <div class="contact-content">
+            <div class="contact-info">
+                <h2>📞 Contact Us</h2>
+                <p>Have questions? We're here to help! Reach out to us through any of the following channels.</p>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <div>
+                        <h4>Address</h4>
+                        <p>123 Medical Center Drive, Healthcare City, HC 12345</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <div>
+                        <h4>Email</h4>
+                        <p>info@hospital.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🕐</span>
+                    <div>
+                        <h4>Working Hours</h4>
+                        <p>Mon - Fri: 8:00 AM - 8:00 PM</p>
+                        <p>Sat - Sun: 9:00 AM - 5:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>📝 Send us a Message</h3>
+                <form>
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" placeholder="Enter subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" placeholder="Your message"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">📤 Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Emergency Banner -->
+<div class="emergency-banner">
+    <div class="container">
+        <div class="emergency-content">
+            <span class="emergency-icon">🚨</span>
+            <div class="emergency-text">
+                <h3>Emergency? Call Us Now!</h3>
+                <p>24/7 Emergency Services Available</p>
+            </div>
+            <a href="tel:+15551234567" class="btn btn-danger">📞 Call Emergency: +1 (555) 123-4567</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Hospital Appointment System{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>📝 Register</h2>
+        <form method="POST" action="{{ url_for('register') }}">
+            <div class="form-group">
+                <label for="username">👤 Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" required>
+            </div>
+            <div class="form-group">
+                <label for="email">📧 Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="full_name">👤 Full Name</label>
+                <input type="text" id="full_name" name="full_name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">📱 Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+            </div>
+            <div class="form-group">
+                <label for="password">🔑 Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required>
+            </div>
+            <div class="form-group">
+                <label for="role">🎭 Role</label>
+                <select id="role" name="role" required>
+                    <option value="patient">👨‍⚕️ Patient</option>
+                    <option value="doctor">👨‍⚕️ Doctor</option>
+                    <option value="admin">👨‍💼 Admin</option>
+                </select>
+            </div>
+            <div class="form-group" id="department-group" style="display: none;">
+                <label for="department_id">🏥 Department</label>
+                <select id="department_id" name="department_id">
+                    <option value="">Select Department</option>
+                    {% for department in departments %}
+                    <option value="{{ department.id }}">{{ department.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">🚀 Register</button>
+        </form>
+        <p class="auth-link">Already have an account? <a href="{{ url_for('login') }}">🔐 Login here</a></p>
+    </div>
+</div>
+
+<script>
+document.getElementById('role').addEventListener('change', function() {
+    const departmentGroup = document.getElementById('department-group');
+    if (this.value === 'doctor') {
+        departmentGroup.style.display = 'block';
+    } else {
+        departmentGroup.style.display = 'none';
+    }
+});
+</script>
+{% endblock %}

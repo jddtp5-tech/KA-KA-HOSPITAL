@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Dashboard - Hospital Appointment System{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>👨‍⚕️ Doctor Dashboard</h1>
+        <p>👋 Welcome, Dr. {{ current_user.full_name }}</p>
+    </div>
+
+    <div class="appointments-section">
+        <h2>📋 My Appointments</h2>
+        {% if appointments %}
+            <div class="appointments-list">
+                {% for appointment in appointments %}
+                <div class="appointment-card">
+                    <div class="appointment-info">
+                        <h3>👤 Patient: {{ appointment.patient.full_name }}</h3>
+                        <p><strong>🏥 Department:</strong> {{ appointment.department.name }}</p>
+                        <p><strong>📅 Date & Time:</strong> {{ appointment.appointment_date.strftime('%Y-%m-%d %H:%M') }}</p>
+                        <p><strong>📝 Reason:</strong> {{ appointment.reason }}</p>
+                        <p><strong>📱 Patient Phone:</strong> {{ appointment.patient.phone or 'Not provided' }}</p>
+                        <p><strong>📊 Status:</strong> 
+                            <span class="status status-{{ appointment.status }}">{{ appointment.status|capitalize }}</span>
+                        </p>
+                    </div>
+                    <div class="appointment-actions">
+                        <form method="POST" action="{{ url_for('update_appointment', appointment_id=appointment.id) }}" class="status-form">
+                            <select name="status" class="status-select">
+                                <option value="pending" {% if appointment.status == 'pending' %}selected{% endif %}>⏳ Pending</option>
+                                <option value="confirmed" {% if appointment.status == 'confirmed' %}selected{% endif %}>✅ Confirmed</option>
+                                <option value="completed" {% if appointment.status == 'completed' %}selected{% endif %}>✓ Completed</option>
+                                <option value="cancelled" {% if appointment.status == 'cancelled' %}selected{% endif %}>❌ Cancelled</option>
+                            </select>
+                            <button type="submit" class="btn btn-secondary btn-sm">🔄 Update</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-appointments">
+                <p>📭 No appointments scheduled yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

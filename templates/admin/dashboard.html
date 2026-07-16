@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Hospital Appointment System{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>👨‍💼 Admin Dashboard</h1>
+        <p>👋 Welcome, {{ current_user.full_name }}</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon stat-users">
+                <span>👥</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ users|length }}</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon stat-appointments">
+                <span>📅</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ appointments|length }}</h3>
+                <p>Total Appointments</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon stat-departments">
+                <span>🏥</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ departments|length }}</h3>
+                <p>Departments</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon stat-feedbacks">
+                <span>⭐</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ feedbacks|length }}</h3>
+                <p>Feedbacks</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-tabs">
+        <button class="tab-btn active" onclick="showTab('appointments')">📅 Appointments</button>
+        <button class="tab-btn" onclick="showTab('users')">👥 Users</button>
+        <button class="tab-btn" onclick="showTab('departments')">🏥 Departments</button>
+        <button class="tab-btn" onclick="showTab('feedbacks')">⭐ Feedbacks</button>
+    </div>
+
+    <!-- Appointments Tab -->
+    <div id="appointments" class="tab-content active">
+        <div class="tab-header">
+            <h2>📅 All Appointments</h2>
+            <input type="text" id="search-appointments" placeholder="🔍 Search appointments..." class="search-input">
+        </div>
+        {% if appointments %}
+            <div class="table-responsive">
+                <table class="data-table" id="appointments-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Department</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ appointment.id }}</td>
+                            <td>{{ appointment.patient.full_name }}</td>
+                            <td>{{ appointment.doctor.full_name }}</td>
+                            <td>{{ appointment.department.name }}</td>
+                            <td>{{ appointment.appointment_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td><span class="status status-{{ appointment.status }}">{{ appointment.status|capitalize }}</span></td>
+                            <td>
+                                <form method="POST" action="{{ url_for('admin_update_appointment', appointment_id=appointment.id) }}" class="inline-form">
+                                    <select name="status" class="status-select-sm">
+                                        <option value="pending" {% if appointment.status == 'pending' %}selected{% endif %}>⏳ Pending</option>
+                                        <option value="confirmed" {% if appointment.status == 'confirmed' %}selected{% endif %}>✅ Confirmed</option>
+                                        <option value="completed" {% if appointment.status == 'completed' %}selected{% endif %}>✓ Completed</option>
+                                        <option value="cancelled" {% if appointment.status == 'cancelled' %}selected{% endif %}>❌ Cancelled</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-secondary btn-sm">🔄 Update</button>
+                                </form>
+                                <a href="{{ url_for('admin_delete_appointment', appointment_id=appointment.id) }}" 
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Are you sure you want to delete this appointment?')">🗑️ Delete</a>
+                            </td>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p>📭 No appointments found.</p>
+        {% endif %}
+    </div>
+
+    <!-- Users Tab -->
+    <div id="users" class="tab-content">
+        <div class="tab-header">
+            <h2>👥 All Users</h2>
+            <input type="text" id="search-users" placeholder="🔍 Search users..." class="search-input">
+        </div>
+        {% if users %}
+            <div class="table-responsive">
+                <table class="data-table" id="users-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.full_name }}</td>
+                            <td>{{ user.email }}</td>
+                            <td><span class="role-badge role-{{ user.role }}">{{ user.role|capitalize }}</span></td>
+                            <td>
+                                {% if user.id != current_user.id %}
+                                    <a href="{{ url_for('edit_user', user_id=user.id) }}" 
+                                       class="btn btn-secondary btn-sm">✏️ Edit</a>
+                                    <a href="{{ url_for('delete_user', user_id=user.id) }}" 
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Are you sure you want to delete this user?')">🗑️ Delete</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p>📭 No users found.</p>
+        {% endif %}
+    </div>
+
+    <!-- Departments Tab -->
+    <div id="departments" class="tab-content">
+        <div class="tab-header">
+            <h2>🏥 Departments</h2>
+            <input type="text" id="search-departments" placeholder="🔍 Search departments..." class="search-input">
+        </div>
+        
+        <div class="add-department-form">
+            <h3>➕ Add New Department</h3>
+            <form method="POST" action="{{ url_for('add_department') }}">
+                <div class="form-group">
+                    <label for="name">🏥 Department Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter department name" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">📝 Description</label>
+                    <textarea id="description" name="description" rows="3" placeholder="Enter department description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="location">📍 Location</label>
+                    <input type="text" id="location" name="location" placeholder="Enter department location">
+                </div>
+                <button type="submit" class="btn btn-primary">➕ Add Department</button>
+            </form>
+        </div>
+
+        {% if departments %}
+            <div class="table-responsive">
+                <table class="data-table" id="departments-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Location</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for department in departments %}
+                        <tr>
+                            <td>{{ department.id }}</td>
+                            <td>{{ department.name }}</td>
+                            <td>{{ department.description or '-' }}</td>
+                            <td>{{ department.location or '-' }}</td>
+                            <td>
+                                <a href="{{ url_for('edit_department', department_id=department.id) }}" 
+                                   class="btn btn-secondary btn-sm">✏️ Edit</a>
+                                <a href="{{ url_for('delete_department', department_id=department.id) }}" 
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Are you sure you want to delete this department?')">🗑️ Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p>📭 No departments found.</p>
+        {% endif %}
+    </div>
+
+    <!-- Feedbacks Tab -->
+    <div id="feedbacks" class="tab-content">
+        <h2>⭐ User Feedbacks</h2>
+        {% if feedbacks %}
+            <div class="feedbacks-list">
+                {% for feedback in feedbacks %}
+                <div class="feedback-card">
+                    <div class="feedback-header">
+                        <h3>👤 {{ feedback.user.full_name }}</h3>
+                        <div class="rating">
+                            {% for i in range(5) %}
+                                {% if i < feedback.rating %}
+                                    <span class="star filled">★</span>
+                                {% else %}
+                                    <span class="star">★</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <p><strong>📅 Appointment ID:</strong> {{ feedback.appointment_id }}</p>
+                    <p><strong>💬 Comment:</strong> {{ feedback.comment or 'No comment provided' }}</p>
+                    <p class="feedback-date"><small>🕐 {{ feedback.created_at.strftime('%Y-%m-%d %H:%M') }}</small></p>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>📭 No feedbacks found.</p>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+function showTab(tabId) {
+    // Hide all tab contents
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // Remove active class from all tab buttons
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Show selected tab and activate button
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+}
+
+// Search functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Appointments search
+    const searchAppointments = document.getElementById('search-appointments');
+    if (searchAppointments) {
+        searchAppointments.addEventListener('input', function() {
+            const filter = this.value.toLowerCase();
+            const table = document.getElementById('appointments-table');
+            const rows = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            }
+        });
+    }
+    
+    // Users search
+    const searchUsers = document.getElementById('search-users');
+    if (searchUsers) {
+        searchUsers.addEventListener('input', function() {
+            const filter = this.value.toLowerCase();
+            const table = document.getElementById('users-table');
+            const rows = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            }
+        });
+    }
+    
+    // Departments search
+    const searchDepartments = document.getElementById('search-departments');
+    if (searchDepartments) {
+        searchDepartments.addEventListener('input', function() {
+            const filter = this.value.toLowerCase();
+            const table = document.getElementById('departments-table');
+            const rows = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
